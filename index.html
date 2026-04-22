@@ -97,6 +97,69 @@
   }
   select.yn-select:focus { border-bottom: 1.5px solid #4a7ab5; background: #f5f9ff; }
 
+  /* Checklist row flex — always enforced at ALL screen sizes */
+  .checklist-row-mobile {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start;
+    border: 1px solid #bbb;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    width: 100%;
+  }
+  .checklist-row-mobile .checklist-no {
+    min-width: 36px;
+    max-width: 36px;
+    width: 36px !important;
+    flex-shrink: 0;
+    text-align: center;
+    font-weight: 700;
+    background: #1a1a1a;
+    color: #f5c518;
+    font-size: 11px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 2px;
+    border-bottom: none;
+    border-right: 1px solid #bbb;
+  }
+  .checklist-row-mobile .checklist-body {
+    flex: 1 1 0%;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+    display: block !important;
+    border-bottom: none;
+    word-break: break-word;
+  }
+  .checklist-row-mobile .yes-no-cell {
+    min-width: 62px;
+    max-width: 62px;
+    width: 62px !important;
+    flex-shrink: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border-left: 1px solid #bbb;
+    border-bottom: none;
+    background: #f9fbff;
+  }
+  .checklist-row-mobile .yes-no-cell select.yn-select {
+    width: 100%;
+    font-size: 11px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    background: #fff;
+    padding: 3px 2px;
+    min-height: 28px;
+    cursor: pointer;
+  }
+
   .highlight-orange { color: #c47000; font-weight: 600; }
   .highlight-red { color: #b00000; font-weight: 600; }
 
@@ -291,28 +354,10 @@
       padding: 5px 6px;
     }
 
-    /* Checklist rows: make a card with number + particulars + yes/no */
-    .checklist-row-mobile { display: flex !important; flex-wrap: nowrap; align-items: flex-start; border: 1px solid #bbb; margin-bottom: 4px; border-radius: 4px; overflow: hidden; background: #fff; }
-    .checklist-row-mobile .checklist-no {
-      min-width: 28px; max-width: 28px;
-      background: #1a1a1a; color: #f5c518;
-      font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      padding: 6px 2px;
-      border-bottom: none;
-      border-right: 1px solid #bbb;
-      flex-shrink: 0;
-    }
-    .checklist-row-mobile .checklist-body {
-      flex: 1; padding: 5px 6px; font-size: 10px; display: block;
-      border-bottom: none;
-    }
-    .checklist-row-mobile .yes-no-cell {
-      min-width: 52px; max-width: 52px;
-      display: flex; align-items: center; justify-content: center;
-      padding: 5px 3px; border-left: 1px solid #bbb; border-bottom: none;
-      flex-shrink: 0; background: #f9fbff;
-    }
+    /* Checklist rows: font/padding adjustments only — flex layout is global */
+    .checklist-row-mobile .checklist-body { font-size: 10px; padding: 5px 6px; }
+    .checklist-row-mobile .checklist-no { min-width: 28px; max-width: 28px; width: 28px !important; font-size: 10px; padding: 6px 2px; }
+    .checklist-row-mobile .yes-no-cell { min-width: 52px; max-width: 52px; width: 52px !important; padding: 5px 3px; }
 
     select.yn-select {
       font-size: 11px;
@@ -383,10 +428,10 @@
     /* Restore table display for print */
     table, thead, tbody, tr, td, th { display: revert !important; }
     .label-cell { width: 160px !important; white-space: nowrap !important; background: #fff !important; }
-    .checklist-row-mobile { display: table-row !important; }
-    .checklist-row-mobile .checklist-no,
-    .checklist-row-mobile .checklist-body,
-    .checklist-row-mobile .yes-no-cell { display: table-cell !important; }
+    .checklist-row-mobile { display: flex !important; flex-direction: row !important; }
+    .checklist-row-mobile .checklist-no { display: flex !important; }
+    .checklist-row-mobile .checklist-body { display: block !important; }
+    .checklist-row-mobile .yes-no-cell { display: flex !important; }
   }
 </style>
 </head>
