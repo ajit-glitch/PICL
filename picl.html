@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PICL - Shubham Tanks and Liners</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 12px;
+    background: #f0f0f0;
+    color: #111;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: #fff;
+    padding: 15mm 15mm 10mm 15mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  /* HEADER */
+  .header-box {
+    border: 2px solid #4a7ab5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+    gap: 14px;
+  }
+  .header-logo-big {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-line {
+    width: 28px; height: 2px; background: #4a7ab5; display: inline-block;
+  }
+  .brand-name {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #4a7ab5;
+    font-family: 'Merriweather', serif;
+  }
+  .brand-sub {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #333;
+    margin-top: 2px;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .logo-icon {
+    width: 48px; height: 48px;
+  }
+  .tm-badge {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 10px; font-weight: bold; color: #666;
+  }
+
+  /* SMALL LOGO + TITLE */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .small-logo {
+    border: 2px solid #4a7ab5;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 8px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 1px;
+    min-width: 90px;
+  }
+  .small-logo-icon { width: 24px; height: 24px; }
+  .small-brand-name { font-size: 9px; font-weight: 900; color: #4a7ab5; letter-spacing: 2px; }
+  .small-brand-sub { font-size: 7px; font-weight: 700; color: #333; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 13px;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    width: 100%;
+  }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 0; }
+  td, th {
+    border: 1px solid #999;
+    padding: 4px 7px;
+    vertical-align: top;
+    font-size: 11.5px;
+  }
+  .label-cell {
+    background: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    width: 160px;
+  }
+  input[type="text"], input[type="email"], input[type="date"], textarea {
+    border: none;
+    border-bottom: 1px solid #aaa;
+    outline: none;
+    width: 100%;
+    font-size: 11.5px;
+    font-family: 'Source Sans 3', sans-serif;
+    background: transparent;
+    padding: 1px 2px;
+    color: #111;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="date"]:focus, textarea:focus {
+    border-bottom: 1.5px solid #4a7ab5;
+    background: #f5f9ff;
+  }
+  textarea { resize: vertical; min-height: 32px; }
+
+  /* Section divider title row */
+  .section-divider td {
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 1px;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+
+  /* Checklist table */
+  .checklist-header th {
+    background: #f5c518;
+    font-weight: 900;
+    text-align: center;
+    font-size: 12px;
+  }
+  .checklist-no {
+    text-align: center;
+    width: 36px;
+    font-weight: 700;
+  }
+  .yes-no-cell {
+    width: 60px;
+    text-align: center;
+  }
+  select.yn-select {
+    border: none;
+    border-bottom: 1px solid #aaa;
+    outline: none;
+    font-size: 11.5px;
+    font-family: 'Source Sans 3', sans-serif;
+    background: transparent;
+    width: 100%;
+    cursor: pointer;
+  }
+  select.yn-select:focus { border-bottom: 1.5px solid #4a7ab5; background: #f5f9ff; }
+
+  .highlight-orange { color: #c47000; font-weight: 600; }
+  .highlight-red { color: #b00000; font-weight: 600; }
+
+  /* Important notes */
+  .important-title {
+    font-weight: 900;
+    text-decoration: underline;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #c47000;
+  }
+  .note-text { font-size: 11.5px; margin-bottom: 6px; line-height: 1.5; }
+
+  /* Submission row */
+  .submit-table td {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    height: 50px;
+    vertical-align: bottom;
+    padding-bottom: 4px;
+  }
+
+  /* Ring beam section */
+  .diagram-title {
+    font-weight: 900;
+    text-align: center;
+    font-size: 12px;
+    margin: 10px 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .ring-beam-img {
+    width: 100%;
+    border: 1px solid #ccc;
+    margin-bottom: 8px;
+  }
+  .diagram-note {
+    font-size: 10.5px;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Water arrangement note */
+  .water-note {
+    background: #fffbe6;
+    border: 1.5px solid #c47000;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 8px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  /* Po/OA/Date top row */
+  .top-row td { padding: 3px 7px; font-size: 11.5px; }
+
+  /* Download button */
+  .download-section {
+    width: 210mm;
+    margin: 0 auto 30px auto;
+    text-align: center;
+    padding: 18px 0;
+  }
+  .download-btn {
+    background: #4a7ab5;
+    color: #fff;
+    border: none;
+    padding: 13px 44px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    box-shadow: 0 3px 10px rgba(74,122,181,0.25);
+    transition: background 0.2s;
+  }
+  .download-btn:hover { background: #2e5a8e; }
+
+  /* No-print */
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; padding: 10mm; }
+    .download-section { display: none; }
+  }
+
+  /* Helper for tall input cells */
+  .tall-cell { height: 70px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="page" id="page1">
+  <div class="tm-badge">TM</div>
+
+  <!-- Big Header -->
+  <div class="header-box">
+    <svg class="logo-icon" viewBox="0 0 60 60" fill="none">
+      <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2"/>
+      <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+      <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+    </svg>
+    <div class="header-logo-big">
+      <div class="brand-row">
+        <span class="brand-line"></span>
+        <span class="brand-name">SHUBHAM</span>
+        <span class="brand-line"></span>
+      </div>
+      <div class="brand-sub">TANKS AND LINERS</div>
+    </div>
+  </div>
+
+  <!-- Small logo + Section title -->
+  <div style="display:flex; align-items:center; margin-bottom:8px; gap:10px;">
+    <div class="small-logo">
+      <svg class="small-logo-icon" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2.5"/>
+        <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+        <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="small-brand-name">— SHUBHAM —</div>
+        <div class="small-brand-sub">TANKS AND LINERS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Installation Planning &amp; Client Contact Details at Site</div>
+
+  <!-- PO / OA / Date -->
+  <table>
+    <tr class="top-row">
+      <td class="label-cell" style="width:33%"><b>Po Number:</b> <input type="text" id="po_number" style="width:55%"></td>
+      <td class="label-cell" style="width:33%"><b>OA Number:</b> <input type="text" id="oa_number" style="width:55%"></td>
+      <td style="width:34%"><b>Date:</b> <input type="date" id="date_main" style="width:70%"></td>
+    </tr>
+  </table>
+
+  <!-- Client / Address / Installation Address -->
+  <table>
+    <tr>
+      <td class="label-cell" style="width:33%; font-weight:700;">Name of the client</td>
+      <td style="width:33%"><b>Address</b></td>
+      <td style="width:34%"><b>Installation Address</b></td>
+    </tr>
+    <tr>
+      <td class="tall-cell"><textarea id="client_name" style="min-height:58px;"></textarea></td>
+      <td class="tall-cell"><textarea id="address" style="min-height:58px;"></textarea></td>
+      <td class="tall-cell"><textarea id="installation_address" style="min-height:58px;"></textarea></td>
+    </tr>
+  </table>
+
+  <!-- PO No + Model grid -->
+  <table>
+    <tr>
+      <td rowspan="5" class="label-cell" style="width:33%; vertical-align:middle;">
+        <b>P.O. No. :</b><br>
+        <input type="text" id="po_no" style="margin-top:4px;">
+      </td>
+      <td style="width:27%; font-weight:600;">Model No.</td>
+      <td style="width:20%;"><input type="text" id="model_no1"></td>
+      <td style="width:20%; font-weight:700; text-align:right; padding-right:4px;">Total Qty.</td>
+    </tr>
+    <tr>
+      <td style="font-weight:600;">Height(Meters)</td>
+      <td colspan="2"><input type="text" id="height"></td>
+    </tr>
+    <tr>
+      <td style="font-weight:600;">Diameter</td>
+      <td colspan="2"><input type="text" id="diameter"></td>
+    </tr>
+    <tr>
+      <td style="font-weight:600;">Capacity(liters)</td>
+      <td colspan="2"><input type="text" id="capacity"></td>
+    </tr>
+    <tr>
+      <td style="font-weight:600;">No. of tanks</td>
+      <td><input type="text" id="no_of_tanks"></td>
+      <td><input type="text" id="total_qty"></td>
+    </tr>
+  </table>
+
+  <!-- Installation planned + Contact details -->
+  <table>
+    <tr>
+      <td class="label-cell" style="width:200px; font-weight:600;">Installation planned for<br>(approx. date)</td>
+      <td><input type="text" id="installation_planned"></td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Contact Person at Site</td>
+      <td><input type="text" id="contact_person"></td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Email ID</td>
+      <td><input type="email" id="email_id"></td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Phone / Mobile Number</td>
+      <td><input type="text" id="phone"></td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Alternate Site In charge Name</td>
+      <td><input type="text" id="alt_name"></td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Phone / Mobile Number</td>
+      <td><input type="text" id="alt_phone"></td>
+    </tr>
+  </table>
+
+  <!-- Location Details -->
+  <table style="margin-top:0;">
+    <tr class="section-divider"><td colspan="3"><b>Location Details From Site</b></td></tr>
+    <tr>
+      <td class="label-cell" style="width:40%; font-weight:600;">Major Railway station</td>
+      <td><input type="text" id="railway"></td>
+      <td style="width:100px; font-weight:600; text-align:right;">Kms (Approx)</td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Nearest Major Bus station</td>
+      <td><input type="text" id="bus_station"></td>
+      <td style="font-weight:600; text-align:right;">Kms (Approx)</td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Bus stop Name (Near to site)</td>
+      <td><input type="text" id="bus_stop"></td>
+      <td style="font-weight:600; text-align:right;">Kms (Approx)</td>
+    </tr>
+    <tr>
+      <td class="label-cell" style="font-weight:600;">Specific Landmark close to site</td>
+      <td><input type="text" id="landmark"></td>
+      <td style="font-weight:600; text-align:right;">Kms (Approx)</td>
+    </tr>
+  </table>
+
+  <!-- Important Points -->
+  <div style="margin-top:12px;">
+    <div class="important-title">IMPORTANT POINTS TO NOTE:</div>
+    <div class="note-text">1. Duly completed Checklist (along with few photographs of the Tank foundation at various stages) and the photographs of complete tank foundation once it is ready, it should be sent to us for review. The Installation Team would be scheduled post review and confirmation from our end.</div>
+    <div class="note-text">2. We request you to please keep us informed upfront on the date by which the tank foundation /schedule tank installation. Incase if the teams are preoccupied, it might take 1-2 weeks approx. to mobilize and /or schedule the installation team post the confirmation from your end.</div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="page" id="page2">
+  <div class="tm-badge">TM</div>
+
+  <div class="header-box">
+    <svg class="logo-icon" viewBox="0 0 60 60" fill="none">
+      <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2"/>
+      <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+      <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+    </svg>
+    <div class="header-logo-big">
+      <div class="brand-row">
+        <span class="brand-line"></span>
+        <span class="brand-name">SHUBHAM</span>
+        <span class="brand-line"></span>
+      </div>
+      <div class="brand-sub">TANKS AND LINERS</div>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; margin-bottom:12px; gap:10px;">
+    <div class="small-logo">
+      <svg class="small-logo-icon" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2.5"/>
+        <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+        <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="small-brand-name">— SHUBHAM —</div>
+        <div class="small-brand-sub">TANKS AND LINERS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submission table -->
+  <table class="submit-table" style="margin-bottom:16px;">
+    <tr>
+      <td style="width:25%">Submitted By</td>
+      <td style="width:25%">Company Name</td>
+      <td style="width:25%">Signature</td>
+      <td style="width:25%">Date</td>
+    </tr>
+    <tr>
+      <td style="height:50px;"><input type="text" id="submitted_by1"></td>
+      <td><input type="text" id="company_name1"></td>
+      <td><input type="text" id="signature1"></td>
+      <td><input type="date" id="date_submit1"></td>
+    </tr>
+  </table>
+
+  <!-- Checklist Table -->
+  <table>
+    <tr class="checklist-header">
+      <th class="checklist-no">Sr. No.</th>
+      <th>Particulars</th>
+      <th class="yes-no-cell">Yes/No.</th>
+    </tr>
+    <tr>
+      <td class="checklist-no">1</td>
+      <td>Arrangement and erection of MS-cup lock system Scaffolding up to the tank height &amp; circumference of the proposed tank. <span class="highlight-orange">Necessary photos of the same to be shared with us 6 days prior to installation start date.</span></td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl1"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">2</td>
+      <td>Provision of hydra or crane has been organized for installation of trusses.(purlins)</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl2"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">3</td>
+      <td>Availability of Single Phase power connection – within 10mts. of the proposed tank</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl3"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">4</td>
+      <td>2 nos. of aluminum step ladder up to the tank height to be arranged by client. Please note Scaffolding is required around the circumference of the tank<br>
+      <span class="highlight-orange">(Photos / re-confirmation to be provided along with Point 1, three days before the agreed installation start date).</span></td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl4"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">5</td>
+      <td>Completion of ring beam foundation as per design forwarded (please give exact inner dia./outer dia. and height measurement of the ring beam which is completed <span class="highlight-orange">(In Diagram B provided for this purpose)</span><br>
+      Kindly share photo at various stages<br>
+      1) while casting of ring beam<br>
+      2) While compaction of sand bed is in process.<br>
+      3) final completed ring beam</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl5"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">6</td>
+      <td>Has the ring beam foundation compaction done to take load of 100 Kpa.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl6"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">7</td>
+      <td>Availability of 1000 mm clear area around the circumference of the Tank, so that scaffolding and ladders can be easily moved.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl7"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">8</td>
+      <td>Material has been stocked close to the proposed tank site?<br>
+      Boxes have been opened or Kept as it. (It is always recommended to not to open the boxes as there are chances that the material would get misplaced</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl8"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">9</td>
+      <td>Provision of 4 nos. semi-skilled or ESIC/PF complaint labours for helping out SAIPL Technicians during the Erection of the Tanks. Average age limit to be 20-45 yrs of age.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl9"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+  </table>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="page" id="page3">
+  <div class="tm-badge">TM</div>
+
+  <div class="header-box">
+    <svg class="logo-icon" viewBox="0 0 60 60" fill="none">
+      <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2"/>
+      <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+      <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+    </svg>
+    <div class="header-logo-big">
+      <div class="brand-row">
+        <span class="brand-line"></span>
+        <span class="brand-name">SHUBHAM</span>
+        <span class="brand-line"></span>
+      </div>
+      <div class="brand-sub">TANKS AND LINERS</div>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; margin-bottom:12px;">
+    <div class="small-logo">
+      <svg class="small-logo-icon" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2.5"/>
+        <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+        <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="small-brand-name">— SHUBHAM —</div>
+        <div class="small-brand-sub">TANKS AND LINERS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checklist continued -->
+  <table>
+    <tr>
+      <td class="checklist-no" style="text-align:center; font-weight:700; width:36px;">10</td>
+      <td>Medical Required for SAIPL Technicians before they start erecting the tank.</td>
+      <td class="yes-no-cell" style="width:60px;"><select class="yn-select" id="cl10"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">11</td>
+      <td>Police Verification required for SAIPL Technicians.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl11"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">12</td>
+      <td>Has slot for scour drain arrangement have been done on ring beam foundation for prefabricated scour drain arrangement supplied with tank.<br>
+      Size of slot in foundation.(1100mm length, 90mm wide &amp; 120mm deep cut on the top surface of ring beam foundation)- <span class="highlight-orange">Pl share final photograph with drain arrangement (Refer Diagram – A)</span><br>
+      <span class="highlight-red">In case of installation is on staging/ terrace and ring beam foundation is not available, scour drain outlet will be from the side at the bottom of the tank.</span></td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl12"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">13</td>
+      <td>If the tank has to be erected on platform/terrace the tank material has to be shifted by client on platform/ terrace without damaging the same.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl13"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">14</td>
+      <td>If tank is getting erected on platform or terrace the surrounding edges should be secured with the safety railing with safety harness and safety helmets.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl14"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">15</td>
+      <td>Please ensure Tank Material is covered and stored in safe place with zero risk of material getting damaged. Please ensure that the material does not get damaged while unloading at site.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl15"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">16</td>
+      <td>Vertical supports to be given in the Outlets in case the client has to fabricate the pipeline or attach a strainer or a Pump. If supports not added for the Pipeline there are chances that the silicon which is applied from the inner side of the Tank would get damaged, due to which leakage would occur in the Tank.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl16"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">17</td>
+      <td>Please mention tentative date when the Ring beam Foundation would be ready. ( Please note that we will need minimum 15 days for technicians to be mobilised to your site after completion of certified foundation.<br>
+      <input type="text" id="cl17_date" placeholder="Enter tentative date..."></td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl17"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">18</td>
+      <td>Number of uninterrupted days needed to complete the tank<br>
+      <input type="text" id="cl18_days" placeholder="Enter number of days..."></td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl18"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">19</td>
+      <td>Please confirm if the site is free of any surrounding encumbrances and hazards like - electrical hazards due to low lying high tension wires etc.</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl19"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+    <tr>
+      <td class="checklist-no">20</td>
+      <td>Please confirm if the site is free of any surrounding encumbrances and hazards like - Trees, poles etc. There should be minimum 10 m distance between any tree and foundation of tank with NO tree branches coming over the tank even in future. This is required as accumulated leaves on roof can lead to corrosion and expanding roots could damage the foundation</td>
+      <td class="yes-no-cell"><select class="yn-select" id="cl20"><option value="">--</option><option>Yes</option><option>No</option></select></td>
+    </tr>
+  </table>
+
+  <div class="water-note" style="margin-top:10px;">
+    Arrangement for water (20% of the tank's capacity) to be in place so as to fill the tank immediately once the erection of the Tank is done. Technicians will Inform client 3-4 days prior to completion of Erection of Tank. Incase water is not added in the Tank. SAIPL Technicians will leave from site and will not be responsible for any leakage in the tank.
+  </div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="page" id="page4">
+  <div class="tm-badge">TM</div>
+
+  <div class="header-box">
+    <svg class="logo-icon" viewBox="0 0 60 60" fill="none">
+      <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2"/>
+      <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+      <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+    </svg>
+    <div class="header-logo-big">
+      <div class="brand-row">
+        <span class="brand-line"></span>
+        <span class="brand-name">SHUBHAM</span>
+        <span class="brand-line"></span>
+      </div>
+      <div class="brand-sub">TANKS AND LINERS</div>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; margin-bottom:16px;">
+    <div class="small-logo">
+      <svg class="small-logo-icon" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="38" rx="22" ry="14" fill="#b8cfe8" stroke="#4a7ab5" stroke-width="2.5"/>
+        <ellipse cx="30" cy="38" rx="22" ry="5" fill="#4a7ab5"/>
+        <path d="M8 38 Q6 24 18 18 Q30 6 44 18 Q52 24 52 38" fill="#d4e6f5" stroke="#4a7ab5" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="small-brand-name">— SHUBHAM —</div>
+        <div class="small-brand-sub">TANKS AND LINERS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submission Table 2 -->
+  <table class="submit-table" style="margin-bottom:16px;">
+    <tr>
+      <td style="width:25%">Submitted By</td>
+      <td style="width:25%">Company Name</td>
+      <td style="width:25%">Signature</td>
+      <td style="width:25%">Date</td>
+    </tr>
+    <tr>
+      <td style="height:50px;"><input type="text" id="submitted_by2"></td>
+      <td><input type="text" id="company_name2"></td>
+      <td><input type="text" id="signature2"></td>
+      <td><input type="date" id="date_submit2"></td>
+    </tr>
+  </table>
+
+  <!-- Ring Beam Drawing -->
+  <div class="diagram-title">Ring Beam Typical Drawing</div>
+
+  <!-- SVG Ring Beam Diagram (approximated from PDF) -->
+  <svg width="100%" viewBox="0 0 560 320" style="border:1px solid #ccc; background:#fff; margin-bottom:10px;" xmlns="http://www.w3.org/2000/svg">
+    <!-- outer circle -->
+    <circle cx="280" cy="155" r="130" fill="none" stroke="#000" stroke-width="2.5"/>
+    <!-- inner circle (ring beam) -->
+    <circle cx="280" cy="155" r="90" fill="none" stroke="#000" stroke-width="1.5"/>
+    <!-- diagonal cross lines -->
+    <line x1="188" y1="63" x2="372" y2="247" stroke="#4a7ab5" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="372" y1="63" x2="188" y2="247" stroke="#4a7ab5" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="150" y1="155" x2="410" y2="155" stroke="#4a7ab5" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="280" y1="25" x2="280" y2="285" stroke="#4a7ab5" stroke-width="1" stroke-dasharray="4,3"/>
+
+    <!-- Tolerance labels -->
+    <rect x="10" y="8" width="105" height="18" fill="#fff" stroke="#999" stroke-width="0.8"/>
+    <text x="62" y="21" font-size="9" text-anchor="middle" font-family="Arial">Tolerance 0'-0'</text>
+    <line x1="115" y1="17" x2="280" y2="17" stroke="#000" stroke-width="0.8" marker-end="url(#arr)"/>
+
+    <rect x="10" y="147" width="105" height="18" fill="#fff" stroke="#999" stroke-width="0.8"/>
+    <text x="62" y="160" font-size="9" text-anchor="middle" font-family="Arial">Tolerance 0'-0'</text>
+    <line x1="115" y1="156" x2="148" y2="156" stroke="#000" stroke-width="0.8"/>
+
+    <rect x="10" y="265" width="105" height="18" fill="#fff" stroke="#999" stroke-width="0.8"/>
+    <text x="62" y="278" font-size="9" text-anchor="middle" font-family="Arial">Tolerance 0'-0'</text>
+    <line x1="115" y1="274" x2="280" y2="285" stroke="#000" stroke-width="0.8"/>
+
+    <rect x="435" y="147" width="105" height="18" fill="#fff" stroke="#999" stroke-width="0.8"/>
+    <text x="487" y="160" font-size="9" text-anchor="middle" font-family="Arial">Tolerance 0'-0'</text>
+    <line x1="435" y1="156" x2="410" y2="156" stroke="#000" stroke-width="0.8"/>
+
+    <!-- Outer Dia label -->
+    <text x="440" y="90" font-size="9" font-family="Arial" font-weight="bold">Outer Dia.</text>
+    <rect x="490" y="82" width="55" height="14" fill="#fff" stroke="#999" stroke-width="0.8"/>
+    <text x="518" y="93" font-size="8" text-anchor="middle" font-family="Arial">Mtrs</text>
+    <!-- arrow for outer dia -->
+    <line x1="406" y1="85" x2="425" y2="85" stroke="#000" stroke-width="0.8"/>
+
+    <!-- Inner Dia label -->
+    <text x="440" y="210" font-size="9" font-family="Arial" font-weight="bold">Inner Dia.</text>
+    <rect x="490" y="202" width="55" height="14" fill="#fff" stroke="#999" stroke-width="0.8"/>
+    <text x="518" y="213" font-size="8" text-anchor="middle" font-family="Arial">Mtrs</text>
+    <line x1="370" y1="206" x2="425" y2="206" stroke="#000" stroke-width="0.8"/>
+
+    <!-- Surface level labels -->
+    <text x="10" y="296" font-size="8" font-family="Arial" font-weight="bold">Surface Level</text>
+    <text x="120" y="305" font-size="7.5" font-family="Arial">150mm Clean Fill. Top Layer.</text>
+    <text x="10" y="315" font-size="7.5" font-family="Arial">F.G.L</text>
+    <line x1="40" y1="311" x2="540" y2="311" stroke="#000" stroke-width="1" stroke-dasharray="5,3"/>
+
+    <!-- Footing detail box -->
+    <rect x="440" y="225" width="110" height="75" fill="#f9f9f9" stroke="#999" stroke-width="0.8"/>
+    <text x="495" y="237" font-size="7" text-anchor="middle" font-family="Arial">Smooth Trowel 45'</text>
+    <text x="495" y="246" font-size="7" text-anchor="middle" font-family="Arial">Internal Footing Edge</text>
+    <text x="495" y="256" font-size="7" text-anchor="middle" font-family="Arial">150mm Clean Sand Fill</text>
+    <text x="495" y="265" font-size="7" text-anchor="middle" font-family="Arial">Compacted SubGrade</text>
+    <text x="495" y="275" font-size="7" text-anchor="middle" font-family="Arial">— 12mm Reo. Top and Bottom.</text>
+    <text x="495" y="284" font-size="7" text-anchor="middle" font-family="Arial">10mm ligllures @ 600cds.</text>
+    <text x="495" y="293" font-size="7" text-anchor="middle" font-family="Arial">32 MPA Concrete</text>
+    <text x="495" y="300" font-size="6.5" text-anchor="middle" font-family="Arial">FOOTING DETAIL &amp; HOLD DOWN BRACKET</text>
+
+    <!-- Bearing pressure note -->
+    <text x="155" y="307" font-size="7.5" font-family="Arial">100 kPa Bearing Pressure. 95% MMDD.</text>
+
+    <defs>
+      <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#000"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="diagram-note">Surface level has to be 0' – 0' across 4 diagonally opposite points on the ring beam.</div>
+  <div style="margin-top:6px; font-size:11px;">Spirit level for 0'-0' tolerance &nbsp;&nbsp; Checked By <span style="border-bottom:1px solid #000; display:inline-block; width:160px;">&nbsp;</span></div>
+</div>
+
+<!-- ===================== DOWNLOAD ===================== -->
+<div class="download-section">
+  <button class="download-btn" onclick="downloadPDF()">⬇ Download Filled Form as PDF</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function g(id) {
+  const el = document.getElementById(id);
+  return el ? (el.value || '') : '';
+}
+
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const PW = 210, PH = 297;
+  const ML = 12, MR = 12, MT = 14;
+  const CW = PW - ML - MR; // usable width
+  let y = MT;
+
+  // ── helpers ──────────────────────────────────────────────────────────
+  const blue   = [74, 122, 181];
+  const black  = [0, 0, 0];
+  const white  = [255, 255, 255];
+  const yellow = [245, 197, 24];
+  const gray   = [240, 240, 240];
+  const lgray  = [180, 180, 180];
+
+  function setFont(style='normal', size=9, color=black) {
+    doc.setFont('helvetica', style);
+    doc.setFontSize(size);
+    doc.setTextColor(...color);
+  }
+
+  function newPage() {
+    doc.addPage();
+    y = MT;
+    drawHeader();
+  }
+
+  function checkY(need=8) {
+    if (y + need > PH - 10) newPage();
+  }
+
+  // draw TM badge
+  function drawTM() {
+    setFont('bold', 7, [120,120,120]);
+    doc.text('TM', PW - MR - 1, MT - 4, { align:'right' });
+  }
+
+  // ── HEADER ────────────────────────────────────────────────────────────
+  function drawHeader() {
+    drawTM();
+    // blue border box
+    doc.setDrawColor(...blue);
+    doc.setLineWidth(0.6);
+    doc.rect(ML, y, CW, 18);
+    // brand text
+    setFont('bold', 18, blue);
+    doc.text('— SHUBHAM —', ML + CW/2, y + 8, { align:'center' });
+    setFont('bold', 9, black);
+    doc.text('TANKS AND LINERS', ML + CW/2, y + 14, { align:'center' });
+    y += 22;
+    // small logo box
+    doc.setDrawColor(...blue);
+    doc.setLineWidth(0.5);
+    doc.rect(ML, y, 32, 8);
+    setFont('bold', 5, blue);
+    doc.text('— SHUBHAM —', ML + 16, y + 3.5, { align:'center' });
+    setFont('bold', 4, black);
+    doc.text('TANKS AND LINERS', ML + 16, y + 6.5, { align:'center' });
+    y += 11;
+  }
+
+  // ── ROW helpers ───────────────────────────────────────────────────────
+  function sectionTitle(title) {
+    checkY(8);
+    setFont('bold', 10, black);
+    const tw = doc.getTextWidth(title);
+    doc.text(title, ML + CW/2, y + 5, { align:'center' });
+    // underline
+    doc.setDrawColor(...black);
+    doc.setLineWidth(0.4);
+    doc.line(ML + CW/2 - tw/2 - 1, y + 6, ML + CW/2 + tw/2 + 1, y + 6);
+    y += 9;
+  }
+
+  // Full-width labelled row: label | value
+  function labelRow(label, value, labelW=55, rowH=7) {
+    checkY(rowH);
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, rowH);
+    doc.line(ML + labelW, y, ML + labelW, y + rowH);
+    setFont('bold', 8, black);
+    doc.text(label, ML + 2, y + rowH/2 + 1.5);
+    setFont('normal', 8.5, [20,20,120]);
+    const maxW = CW - labelW - 3;
+    const lines = doc.splitTextToSize(value, maxW);
+    const lineH = 3.5;
+    const totalH = lines.length * lineH;
+    const startY = y + rowH/2 - totalH/2 + 2;
+    lines.forEach((line, i) => doc.text(line, ML + labelW + 2, startY + i*lineH));
+    y += rowH;
+  }
+
+  // Three-column top row
+  function tripleRow(pairs, rowH=7) {
+    checkY(rowH);
+    const colW = CW / 3;
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, rowH);
+    doc.line(ML + colW, y, ML + colW, y + rowH);
+    doc.line(ML + colW*2, y, ML + colW*2, y + rowH);
+    pairs.forEach(([lbl, val], i) => {
+      const x = ML + colW * i;
+      setFont('bold', 8, black);
+      doc.text(lbl, x + 2, y + rowH/2 + 1.5);
+      setFont('normal', 8.5, [20,20,120]);
+      doc.text(val, x + doc.getTextWidth(lbl) + 3, y + rowH/2 + 1.5);
+    });
+    y += rowH;
+  }
+
+  // Tall three-column row (name / address / inst address)
+  function triLabelHeader(l1, l2, l3) {
+    checkY(6);
+    const colW = CW / 3;
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, 6);
+    doc.line(ML + colW, y, ML + colW, y + 6);
+    doc.line(ML + colW*2, y, ML + colW*2, y + 6);
+    setFont('bold', 8, black);
+    doc.text(l1, ML + 2, y + 4);
+    doc.text(l2, ML + colW + 2, y + 4);
+    doc.text(l3, ML + colW*2 + 2, y + 4);
+    y += 6;
+  }
+
+  function triValueRow(v1, v2, v3, rowH=16) {
+    checkY(rowH);
+    const colW = CW / 3;
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, rowH);
+    doc.line(ML + colW, y, ML + colW, y + rowH);
+    doc.line(ML + colW*2, y, ML + colW*2, y + rowH);
+    setFont('normal', 8.5, [20,20,120]);
+    [v1,v2,v3].forEach((val,i) => {
+      const x = ML + colW*i;
+      const lines = doc.splitTextToSize(val, colW - 4);
+      lines.forEach((ln, j) => doc.text(ln, x + 2, y + 5 + j*4));
+    });
+    y += rowH;
+  }
+
+  // Section divider (dark bar)
+  function sectionDivider(title) {
+    checkY(7);
+    doc.setFillColor(26, 26, 26);
+    doc.rect(ML, y, CW, 7, 'F');
+    setFont('bold', 9, white);
+    doc.text(title, ML + CW/2, y + 4.8, { align:'center' });
+    y += 7;
+  }
+
+  // Location row with right-aligned Kms
+  function locationRow(label, value) {
+    checkY(7);
+    const lW = 65, kW = 28;
+    const vW = CW - lW - kW;
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, 7);
+    doc.line(ML + lW, y, ML + lW, y + 7);
+    doc.line(ML + lW + vW, y, ML + lW + vW, y + 7);
+    setFont('bold', 8, black);
+    doc.text(label, ML + 2, y + 4.8);
+    setFont('normal', 8.5, [20,20,120]);
+    doc.text(value, ML + lW + 2, y + 4.8);
+    setFont('bold', 8, black);
+    doc.text('Kms (Approx)', ML + lW + vW + 2, y + 4.8);
+    y += 7;
+  }
+
+  // Submission table
+  function submissionTable(sb, cn, sig, dt) {
+    checkY(18);
+    const colW = CW / 4;
+    const headers = ['Submitted By', 'Company Name', 'Signature', 'Date'];
+    const values  = [sb, cn, sig, dt];
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    // header row
+    doc.rect(ML, y, CW, 6);
+    headers.forEach((h,i) => {
+      if(i>0) doc.line(ML+colW*i, y, ML+colW*i, y+6);
+      setFont('bold', 8, black);
+      doc.text(h, ML + colW*i + colW/2, y + 4, { align:'center' });
+    });
+    y += 6;
+    // value row
+    doc.rect(ML, y, CW, 12);
+    values.forEach((v,i) => {
+      if(i>0) doc.line(ML+colW*i, y, ML+colW*i, y+12);
+      setFont('normal', 9, [20,20,120]);
+      doc.text(v, ML + colW*i + 2, y + 7);
+    });
+    y += 12;
+  }
+
+  // Checklist row
+  function checklistHeaderRow() {
+    checkY(7);
+    doc.setFillColor(...yellow);
+    doc.rect(ML, y, CW, 7, 'F');
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, 7);
+    doc.line(ML + 10, y, ML + 10, y + 7);
+    doc.line(ML + CW - 20, y, ML + CW - 20, y + 7);
+    setFont('bold', 8.5, black);
+    doc.text('Sr. No.', ML + 5, y + 4.8, { align:'center' });
+    doc.text('Particulars', ML + CW/2, y + 4.8, { align:'center' });
+    doc.text('Yes/No.', ML + CW - 10, y + 4.8, { align:'center' });
+    y += 7;
+  }
+
+  function checklistRow(num, text, yn) {
+    const lineH = 3.8;
+    const maxW = CW - 10 - 20 - 4;
+    const lines = doc.splitTextToSize(text, maxW);
+    const rowH = Math.max(8, lines.length * lineH + 4);
+    checkY(rowH);
+    doc.setDrawColor(...lgray);
+    doc.setLineWidth(0.3);
+    doc.rect(ML, y, CW, rowH);
+    doc.line(ML + 10, y, ML + 10, y + rowH);
+    doc.line(ML + CW - 20, y, ML + CW - 20, y + rowH);
+    setFont('bold', 8, black);
+    doc.text(String(num), ML + 5, y + rowH/2 + 1.5, { align:'center' });
+    setFont('normal', 8, black);
+    lines.forEach((ln, i) => doc.text(ln, ML + 12, y + 5 + i * lineH));
+    // Yes/No value
+    const ynColor = yn === 'Yes' ? [0,128,0] : yn === 'No' ? [180,0,0] : [80,80,80];
+    setFont('bold', 8.5, ynColor);
+    doc.text(yn || '-', ML + CW - 10, y + rowH/2 + 1.5, { align:'center' });
+    y += rowH;
+  }
+
+  // Important note
+  function importantNote(lines_arr) {
+    checkY(6);
+    setFont('bold', 9, [196,112,0]);
+    doc.text('IMPORTANT POINTS TO NOTE:', ML, y + 4);
+    y += 6;
+    lines_arr.forEach(ln => {
+      checkY(6);
+      const wrapped = doc.splitTextToSize(ln, CW);
+      setFont('normal', 8, black);
+      wrapped.forEach(wl => { checkY(4); doc.text(wl, ML, y + 3); y += 4; });
+      y += 1;
+    });
+  }
+
+  function waterNote(txt) {
+    checkY(20);
+    doc.setFillColor(255, 251, 230);
+    doc.setDrawColor(196, 112, 0);
+    doc.setLineWidth(0.6);
+    const wrapped = doc.splitTextToSize(txt, CW - 6);
+    const bh = wrapped.length * 4 + 6;
+    doc.rect(ML, y, CW, bh, 'FD');
+    setFont('bold', 8, [50,50,0]);
+    wrapped.forEach((wl, i) => doc.text(wl, ML + 3, y + 5 + i * 4));
+    y += bh + 3;
+  }
+
+  // ── BUILD PDF ─────────────────────────────────────────────────────────
+
+  // PAGE 1
+  drawHeader();
+  sectionTitle('Installation Planning & Client Contact Details at Site');
+
+  tripleRow([
+    ['Po Number:', g('po_number')],
+    ['OA Number:', g('oa_number')],
+    ['Date:', g('date_main')]
+  ]);
+
+  triLabelHeader('Name of the client', 'Address', 'Installation Address');
+  triValueRow(g('client_name'), g('address'), g('installation_address'), 18);
+
+  // PO + model table
+  checkY(40);
+  const modelTop = y;
+  const col1W = 50, col2W = 45, colRest = CW - col1W - col2W;
+  const modelRows = [
+    ['Model No.',       g('model_no1')],
+    ['Height(Meters)',  g('height')],
+    ['Diameter',        g('diameter')],
+    ['Capacity(liters)',g('capacity')],
+    ['No. of tanks',    g('no_of_tanks')],
+  ];
+  const mRowH = 7;
+  // PO span
+  doc.setDrawColor(...lgray); doc.setLineWidth(0.3);
+  doc.rect(ML, y, col1W, mRowH * 5);
+  setFont('bold', 8, black);
+  doc.text('P.O. No. :', ML + 2, y + 6);
+  setFont('normal', 8.5, [20,20,120]);
+  doc.text(g('po_no'), ML + 2, y + 12);
+  // model rows
+  modelRows.forEach(([lbl, val], i) => {
+    doc.rect(ML + col1W, y + i*mRowH, col2W, mRowH);
+    doc.rect(ML + col1W + col2W, y + i*mRowH, colRest, mRowH);
+    setFont('bold', 8, black);
+    doc.text(lbl, ML + col1W + 2, y + i*mRowH + 4.8);
+    setFont('normal', 8.5, [20,20,120]);
+    doc.text(val, ML + col1W + col2W + 2, y + i*mRowH + 4.8);
+  });
+  // Total qty header in last row right col
+  setFont('bold', 8, black);
+  doc.text('Total Qty.', ML + col1W + col2W + 2, modelTop + 4.8);
+  setFont('normal', 8.5, [20,20,120]);
+  doc.text(g('total_qty'), ML + col1W + col2W + 2, modelTop + mRowH + 4.8);
+  y += mRowH * 5;
+
+  labelRow('Installation planned for (approx. date)', g('installation_planned'), 70);
+  labelRow('Contact Person at Site', g('contact_person'), 70);
+  labelRow('Email ID', g('email_id'), 70);
+  labelRow('Phone / Mobile Number', g('phone'), 70);
+  labelRow('Alternate Site In charge Name', g('alt_name'), 70);
+  labelRow('Phone / Mobile Number (Alt)', g('alt_phone'), 70);
+
+  sectionDivider('Location Details From Site');
+  locationRow('Major Railway station', g('railway'));
+  locationRow('Nearest Major Bus station', g('bus_station'));
+  locationRow('Bus stop Name (Near to site)', g('bus_stop'));
+  locationRow('Specific Landmark close to site', g('landmark'));
+
+  y += 4;
+  importantNote([
+    '1. Duly completed Checklist (along with few photographs of the Tank foundation at various stages) and the photographs of complete tank foundation once it is ready, it should be sent to us for review. The Installation Team would be scheduled post review and confirmation from our end.',
+    '2. We request you to please keep us informed upfront on the date by which the tank foundation /schedule tank installation. Incase if the teams are preoccupied, it might take 1-2 weeks approx. to mobilize and/or schedule the installation team post the confirmation from your end.'
+  ]);
+
+  // PAGE 2
+  newPage();
+  y += 2;
+  submissionTable(g('submitted_by1'), g('company_name1'), g('signature1'), g('date_submit1'));
+  y += 4;
+
+  checklistHeaderRow();
+  checklistRow(1, 'Arrangement and erection of MS-cup lock system Scaffolding up to the tank height & circumference of the proposed tank. Necessary photos to be shared 6 days prior to installation start date.', g('cl1'));
+  checklistRow(2, 'Provision of hydra or crane has been organized for installation of trusses.(purlins)', g('cl2'));
+  checklistRow(3, 'Availability of Single Phase power connection – within 10mts. of the proposed tank', g('cl3'));
+  checklistRow(4, '2 nos. of aluminum step ladder up to the tank height to be arranged by client. Scaffolding is required around the circumference of the tank. Photos / re-confirmation to be provided along with Point 1, three days before the agreed installation start date.', g('cl4'));
+  checklistRow(5, 'Completion of ring beam foundation as per design forwarded (please give exact inner dia./outer dia. and height measurement). Kindly share photo at various stages: 1) while casting of ring beam 2) While compaction of sand bed is in process. 3) final completed ring beam', g('cl5'));
+  checklistRow(6, 'Has the ring beam foundation compaction done to take load of 100 Kpa.', g('cl6'));
+  checklistRow(7, 'Availability of 1000 mm clear area around the circumference of the Tank, so that scaffolding and ladders can be easily moved.', g('cl7'));
+  checklistRow(8, 'Material has been stocked close to the proposed tank site? Boxes have been opened or Kept as it. (It is always recommended to not to open the boxes as there are chances that the material would get misplaced)', g('cl8'));
+  checklistRow(9, 'Provision of 4 nos. semi-skilled or ESIC/PF complaint labours for helping out SAIPL Technicians during the Erection of the Tanks. Average age limit to be 20-45 yrs of age.', g('cl9'));
+
+  // PAGE 3
+  newPage();
+  y += 2;
+  checklistRow(10, 'Medical Required for SAIPL Technicians before they start erecting the tank.', g('cl10'));
+  checklistRow(11, 'Police Verification required for SAIPL Technicians.', g('cl11'));
+  checklistRow(12, 'Has slot for scour drain arrangement have been done on ring beam foundation for prefabricated scour drain arrangement supplied with tank. Size of slot in foundation.(1100mm length, 90mm wide & 120mm deep cut on the top surface of ring beam foundation). In case of installation is on staging/terrace and ring beam foundation is not available, scour drain outlet will be from the side at the bottom of the tank.', g('cl12'));
+  checklistRow(13, 'If the tank has to be erected on platform/terrace the tank material has to be shifted by client on platform/terrace without damaging the same.', g('cl13'));
+  checklistRow(14, 'If tank is getting erected on platform or terrace the surrounding edges should be secured with the safety railing with safety harness and safety helmets.', g('cl14'));
+  checklistRow(15, 'Please ensure Tank Material is covered and stored in safe place with zero risk of material getting damaged. Please ensure that the material does not get damaged while unloading at site.', g('cl15'));
+  checklistRow(16, 'Vertical supports to be given in the Outlets in case the client has to fabricate the pipeline or attach a strainer or a Pump. If supports not added for the Pipeline there are chances that the silicon which is applied from the inner side of the Tank would get damaged, due to which leakage would occur in the Tank.', g('cl16'));
+  checklistRow(17, `Please mention tentative date when the Ring beam Foundation would be ready. (We will need minimum 15 days for technicians to be mobilised after completion of certified foundation.) Date: ${g('cl17_date')}`, g('cl17'));
+  checklistRow(18, `Number of uninterrupted days needed to complete the tank: ${g('cl18_days')}`, g('cl18'));
+  checklistRow(19, 'Please confirm if the site is free of any surrounding encumbrances and hazards like - electrical hazards due to low lying high tension wires etc.', g('cl19'));
+  checklistRow(20, 'Please confirm if the site is free of any surrounding encumbrances and hazards like - Trees, poles etc. There should be minimum 10 m distance between any tree and foundation of tank with NO tree branches coming over the tank even in future. This is required as accumulated leaves on roof can lead to corrosion and expanding roots could damage the foundation.', g('cl20'));
+
+  waterNote('Arrangement for water (20% of the tank\'s capacity) to be in place so as to fill the tank immediately once the erection of the Tank is done. Technicians will Inform client 3-4 days prior to completion of Erection of Tank. Incase water is not added in the Tank. SAIPL Technicians will leave from site and will not be responsible for any leakage in the tank.');
+
+  // PAGE 4
+  newPage();
+  y += 2;
+  submissionTable(g('submitted_by2'), g('company_name2'), g('signature2'), g('date_submit2'));
+  y += 6;
+
+  // Ring Beam Diagram (drawn with jsPDF)
+  setFont('bold', 10, black);
+  doc.text('Ring Beam Typical Drawing', ML + CW/2, y + 5, { align:'center' });
+  y += 9;
+  checkY(90);
+  const cx = ML + CW/2, cy = y + 50, ro = 45, ri = 30;
+  doc.setDrawColor(...black); doc.setLineWidth(1);
+  doc.circle(cx, cy, ro);
+  doc.setLineWidth(0.5);
+  doc.circle(cx, cy, ri);
+  // cross lines
+  doc.setDrawColor(...blue); doc.setLineWidth(0.4);
+  doc.setLineDashPattern([2,2], 0);
+  doc.line(cx - ro*0.7, cy - ro*0.7, cx + ro*0.7, cy + ro*0.7);
+  doc.line(cx + ro*0.7, cy - ro*0.7, cx - ro*0.7, cy + ro*0.7);
+  doc.line(cx - ro, cy, cx + ro, cy);
+  doc.line(cx, cy - ro, cx, cy + ro);
+  doc.setLineDashPattern([], 0);
+  // labels
+  doc.setDrawColor(...lgray); doc.setLineWidth(0.3);
+  // Outer dia
+  doc.rect(cx + ro + 2, cy - 12, 28, 6);
+  setFont('bold', 7, black);
+  doc.text('Outer Dia.', cx + ro + 3, cy - 8);
+  doc.rect(cx + ro + 22, cy - 12, 10, 6);
+  setFont('normal', 6.5, [100,100,100]);
+  doc.text('Mtrs', cx + ro + 27, cy - 8, { align:'center' });
+  // Inner dia
+  doc.rect(cx + ro + 2, cy + 6, 28, 6);
+  setFont('bold', 7, black);
+  doc.text('Inner Dia.', cx + ro + 3, cy + 10);
+  doc.rect(cx + ro + 22, cy + 6, 10, 6);
+  setFont('normal', 6.5, [100,100,100]);
+  doc.text('Mtrs', cx + ro + 27, cy + 10, { align:'center' });
+  // Tolerance labels
+  const tolBoxes = [
+    [ML, cy - ro - 7],
+    [ML, cy - 3],
+    [ML, cy + ro + 1],
+    [cx + ro + 2, cy - 3],
+  ];
+  tolBoxes.forEach(([tx, ty]) => {
+    doc.rect(tx, ty, 24, 5);
+    setFont('normal', 6, black);
+    doc.text("Tolerance 0'-0'", tx + 12, ty + 3.5, { align:'center' });
+  });
+  // Surface level line
+  const slY = cy + ro + 8;
+  setFont('bold', 7, black);
+  doc.text('Surface Level', ML, slY + 3);
+  doc.text('F.G.L', ML, slY + 8);
+  doc.setDrawColor(...black); doc.setLineWidth(0.3);
+  doc.setLineDashPattern([3,2], 0);
+  doc.line(ML + 12, slY + 7, ML + CW, slY + 7);
+  doc.setLineDashPattern([], 0);
+  setFont('normal', 6.5, black);
+  doc.text('150mm Clean Fill. Top Layer.', ML + 28, slY + 5);
+  doc.text('100 kPa Bearing Pressure. 95% MMDD.', cx - 20, slY + 9);
+  y = slY + 14;
+
+  setFont('normal', 8, black);
+  doc.text("Surface level has to be 0' – 0' across 4 diagonally opposite points on the ring beam.", ML, y);
+  y += 5;
+  doc.text("Spirit level for 0'-0' tolerance    Checked By ___________________________", ML, y);
+  y += 8;
+
+  // footer
+  setFont('normal', 7, [150,150,150]);
+  doc.text(`Generated: ${new Date().toLocaleString()}`, ML + CW/2, PH - 6, { align:'center' });
+
+  doc.save('PICL_Shubham_Tanks_Form.pdf');
+}
+</script>
+</body>
+</html>
